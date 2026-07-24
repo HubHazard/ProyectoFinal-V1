@@ -1,31 +1,32 @@
-function TodoItem({ todo, cambiarEstado }) {
+function TodoItem({ todo, cambiarEstado, eliminarTarea }) {
   const { id, task, completed } = todo;
 
-  // Función que llama al padre pasando la ID de la tarea
-  const fnCambiarEstado = () => {
-    cambiarEstado(id);
-  };
-
   return (
-    <li className="list-group-item d-flex align-items-center p-3 shadow-sm mb-2 rounded">
-      {/* Checkbox de selección */}
-      <input 
-        type="checkbox" 
-        onChange={fnCambiarEstado} 
-        checked={completed} 
-        className="form-check-input me-3 fs-5"
-      />
-      
-      {/* Texto con estilo de tachado cuando está completada */}
-      <span 
-        style={{ 
-          textDecoration: completed ? 'line-through' : 'none',
-          color: completed ? '#6c757d' : '#212529'
-        }}
-        className="fs-5"
+    <li className="list-group-item d-flex justify-content-between align-items-center mb-2 shadow-sm rounded">
+      <div className="d-flex align-items-center">
+        <input
+          type="checkbox"
+          checked={completed}
+          onChange={() => cambiarEstado(id)}
+          className="form-check-input me-3 fs-5 cursor-pointer"
+        />
+        <span
+          className={`fs-5 ${
+            completed ? "text-decoration-line-through text-muted" : ""
+          }`}
+        >
+          {task}
+        </span>
+      </div>
+
+      {/* Botón para eliminar la tarea individual */}
+      <button
+        onClick={() => eliminarTarea(id)}
+        className="btn btn-outline-danger btn-sm border-0"
+        title="Eliminar tarea"
       >
-        {task}
-      </span>
+        🗑️
+      </button>
     </li>
   );
 }

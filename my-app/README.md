@@ -1,16 +1,28 @@
-# React + Vite
+# Aplicación Lista de Tareas 
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación web interactiva para la gestión dinámica de tareas diarias, desarrollada con **React** y **Vite**, e integrada con **Bootstrap 5** para un diseño adaptativo y moderno.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🛠️ Tecnologías Utilizadas
 
-## React Compiler
+* **React**: Librería de JavaScript para la construcción de la interfaz por componentes.
+* **Vite**: Herramienta de desarrollo y empaquetado ultra rápida.
+* **Bootstrap 5**: Framework CSS para estilos, tarjetas, insignias y botones adaptativos.
+* **UUID**: Librería para la generación de identificadores únicos para cada tarea.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the Oxlint configuration
+## 📁 Estructura del Proyecto
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```text
+src/
+├── components/
+│   ├── ResumenTareasRealizadas.jsx  # Muestra el estado del progreso y mensajes dinámicos
+│   ├── TodoFooter.jsx               # Pie de página de la aplicación
+│   ├── TodoHeader.jsx               # Encabezado principal de la app
+│   ├── TodoItem.jsx                 # Componente individual de tarea (checkbox + botón borrar)
+│   └── TodoList.jsx                 # Lógica principal, estados, formulario e integración
+├── App.jsx                          # Componente contenedor principal
+├── main.jsx                         # Punto de entrada a la aplicación React
+└── index.html                       # Documento HTML base con estilos de Bootstrap

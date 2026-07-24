@@ -1,21 +1,19 @@
 import { Fragment, useState, useRef } from "react";
 import { v4 as uuid } from 'uuid';
 import TodoItem from "./TodoItem";
+import ResumenTareasRealizadas from "./ResumenTareasRealizadas";
 
 function TodoList() {
   const [todos, setTodos] = useState([
-    { id: 1, task: 'Estudiar ...', completed: false },
-    { id: 2, task: 'Ordenar ...', completed: true },
-    { id: 3, task: 'Hacer las Compras ...', completed: false },
-
+    { id: 1, task: 'Compras Supermercado', completed: false },
+    { id: 2, task: 'Pago de Gastos Comunes', completed: true },
+    { id: 3, task: 'Hacer Ejercicios', completed: false },
   ]);
 
   const taskRef = useRef();
 
-  // Función para agregar una nueva tarea desde el input
   const agregarTarea = () => {
     const task = taskRef.current.value;
-
     if (task === '') return;
 
     setTodos((prevTodos) => {
@@ -27,11 +25,9 @@ function TodoList() {
       return [...prevTodos, newTask];
     });
 
-    // Limpia el input
     taskRef.current.value = '';
   };
 
-  // Función para cambiar el estado (completada / pendiente)
   const cambiarEstadoTarea = (id) => {
     const newTodos = [...todos];
     const todo = newTodos.find((todo) => todo.id === id);
@@ -41,40 +37,25 @@ function TodoList() {
     }
   };
 
-  // Cálculo de tareas pendientes
-  const cantidadTareasPendientes = () => {
-    return todos.filter((todo) => !todo.completed).length;
+  // Función para eliminar una tarea individual
+  const eliminarTarea = (id) => {
+    const newTodos = todos.filter((todo) => todo.id !== id);
+    setTodos(newTodos);
   };
 
-  // Componente local para el resumen
-  const ResumenTareas = () => {
-    const pendientes = cantidadTareasPendientes();
-    const completadas = todos.length - pendientes;
-
-    return (
-      <div className="card my-4 border-info shadow-sm">
-        <div className="card-body d-flex justify-content-between align-items-center">
-          <div>
-            <h5 className="card-title m-0 text-info">Resumen de Tareas</h5>
-            <small className="text-muted">
-              Tienes <strong>{pendientes}</strong> pendientes y <strong>{completadas}</strong> completadas
-            </small>
-          </div>
-          <span className="badge bg-primary fs-6">
-            Total: {todos.length}
-          </span>
-        </div>
-      </div>
-    );
+  // Función para borrar todas las tareas
+  const limpiarTodas = () => {
+    setTodos([]);
   };
+
+  const completadas = todos.filter((todo) => todo.completed).length;
 
   return (
     <div className="container my-4" style={{ maxWidth: '650px' }}>
-      {/* Resumen de Tareas */}
-      <ResumenTareas />
+      <ResumenTareasRealizadas total={todos.length} completadas={completadas} />
 
-      {/* Formulario/Input con useRef */}
-      <div className="input-group mb-4 shadow-sm">
+      {/* Formulario / Input */}
+      <div className="input-group mb-3 shadow-sm">
         <input 
           ref={taskRef} 
           placeholder='Ingrese una nueva tarea...' 
@@ -86,13 +67,23 @@ function TodoList() {
         </button>
       </div>
 
+      {/* Botón para vaciar la lista completa */}
+      {todos.length > 0 && (
+        <div className="d-flex justify-content-end mb-3">
+          <button onClick={limpiarTodas} className="btn btn-outline-danger btn-sm">
+            🗑️ Vaciar lista completa
+          </button>
+        </div>
+      )}
+
       {/* Listado de tareas */}
       <ul className="list-group">
         {todos.map((todo) => (
           <TodoItem 
-            todo={todo} 
             key={todo.id} 
+            todo={todo} 
             cambiarEstado={cambiarEstadoTarea} 
+            eliminarTarea={eliminarTarea} 
           />
         ))}
       </ul>
